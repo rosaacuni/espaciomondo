@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>De Ida y Vuelta: El Mapa Emocional de Dyron Lafuente en Espacio Mondo | Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET Y VARIABLES GLOBALES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #FFFFFF;
+            --black: #0a0a0a;
+            --gray-light: #f8f8f8;
+            --gray-medium: #d0ccc8;
+            --gray-dark: #666666;
+            --beige: #e8e3db;
+            --cement: #a89f99;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --transition-smooth: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--black);
+            background-color: var(--white);
+            line-height: 1.8;
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        /* ========== HEADER Y NAVEGACIÓN ========== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 0;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 28px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: var(--black);
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        nav {
+            display: flex;
+            gap: 55px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--black);
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            position: relative;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--black);
+            transition: width 0.6s ease-out;
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 24px;
+            height: 1.5px;
+            background: var(--black);
+            transition: var(--transition-smooth);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .article-hero {
+            width: 100%;
+            height: 60vh;
+            margin-top: 80px;
+            background: linear-gradient(135deg, var(--gray-light) 0%, var(--beige) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.1) 100%);
+            z-index: 1;
+        }
+
+        .article-hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 60px;
+            max-width: 900px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .article-category {
+            font-size: 12px;
+            color: var(--cement);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .article-hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(36px, 6vw, 56px);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+            margin-bottom: 25px;
+            color: var(--black);
+        }
+
+        .article-meta {
+            font-size: 14px;
+            color: var(--gray-dark);
+            letter-spacing: 0.5px;
+        }
+
+        /* ========== ARTICLE CONTENT ========== */
+        .article-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 60px;
+        }
+
+        .article-content {
+            margin-bottom: 60px;
+        }
+
+        .article-content p {
+            font-size: 16px;
+            color: var(--gray-dark);
+            margin-bottom: 24px;
+            line-height: 1.9;
+            font-weight: 300;
+            text-align: justify;
+        }
+
+        .article-content h2 {
+            font-family: var(--font-serif);
+            font-size: 24px;
+            font-weight: 600;
+            margin: 40px 0 20px;
+            color: var(--black);
+            letter-spacing: -0.3px;
+        }
+
+        .article-content p:first-letter {
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .article-content p:first-of-type::first-letter {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-right: 2px;
+        }
+
+        /* ========== HIGHLIGHT BOX ========== */
+        .article-highlight {
+            background: var(--gray-light);
+            border-left: 4px solid var(--cement);
+            padding: 30px 40px;
+            margin: 50px 0;
+            border-radius: 2px;
+        }
+
+        .article-highlight p {
+            font-size: 16px;
+            font-style: italic;
+            color: var(--black);
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        /* ========== BACK TO BLOG ========== */
+        .back-to-blog {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid var(--beige);
+        }
+
+        .back-to-blog a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--black);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--transition-smooth);
+        }
+
+        .back-to-blog a:hover {
+            gap: 12px;
+            color: var(--cement);
+        }
+
+        /* ========== RELATED ARTICLES ========== */
+        .related-section {
+            background: var(--gray-light);
+            padding: 80px 60px;
+            margin-top: 60px;
+        }
+
+        .related-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .related-title {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 50px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .related-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 2px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .related-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .related-category {
+            font-size: 11px;
+            color: var(--cement);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .related-card h3 {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            line-height: 1.3;
+            letter-spacing: -0.3px;
+        }
+
+        .related-card p {
+            font-size: 13px;
+            color: var(--gray-dark);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .related-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--black);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: var(--transition-smooth);
+        }
+
+        .related-link:hover {
+            gap: 12px;
+            color: var(--cement);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 80px 60px 40px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 13px;
+            margin-bottom: 20px;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+            font-weight: 300;
+        }
+
+        .footer-address {
+            margin: 30px 0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .footer-divider {
+            width: 40px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 40px auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .social-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition-smooth);
+            font-weight: 600;
+        }
+
+        .social-links a:hover {
+            opacity: 0.6;
+        }
+
+        /* ========== ANIMACIONES ========== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1200px) {
+            .navbar {
+                padding: 24px 40px;
+            }
+
+            .article-container {
+                padding: 60px 40px;
+            }
+
+            .related-section {
+                padding: 60px 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 18px 24px;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .logo {
+                font-size: 18px;
+                letter-spacing: 1.5px;
+            }
+
+            nav {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 0;
+                background: var(--white);
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+                border-bottom: 1px solid var(--beige);
+                z-index: 999;
+            }
+
+            nav.active {
+                max-height: 300px;
+                padding: 20px 0;
+            }
+
+            nav a {
+                display: block;
+                padding: 15px 24px;
+                border-bottom: 1px solid var(--beige);
+            }
+
+            nav a::before {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .article-hero {
+                margin-top: 60px;
+                min-height: 50vh;
+            }
+
+            .article-hero-content {
+                padding: 0 30px;
+            }
+
+            .article-hero h1 {
+                font-size: 28px;
+            }
+
+            .article-container {
+                padding: 50px 24px;
+            }
+
+            .article-highlight {
+                padding: 25px 30px;
+            }
+
+            .related-section {
+                padding: 50px 24px;
+            }
+
+            .related-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            footer {
+                padding: 50px 24px 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 12px 16px;
+            }
+
+            .logo {
+                font-size: 14px;
+                letter-spacing: 1px;
+            }
+
+            nav a {
+                font-size: 11px;
+                padding: 12px 16px;
+            }
+
+            .article-hero {
+                margin-top: 50px;
+                min-height: 40vh;
+            }
+
+            .article-hero h1 {
+                font-size: 20px;
+            }
+
+            .article-container {
+                padding: 40px 16px;
+            }
+
+            .article-content p {
+                font-size: 14px;
+            }
+
+            .article-highlight {
+                padding: 20px 20px;
+                margin: 40px 0;
+            }
+
+            .related-section {
+                padding: 40px 16px;
+            }
+
+            footer {
+                padding: 40px 16px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header>
+        <nav class="navbar">
+            <a href="../index.html" class="logo">MONDO</a>
+            <nav id="navMenu">
+                <a href="../index.html#inicio">Inicio</a>
+                <a href="../index.html#arquitectura">Arquitectura</a>
+                <a href="../index.html#galeria">Galería</a>
+                <a href="../index.html#espacio">El Espacio</a>
+                <a href="../index.html#blog">Blog</a>
+                <a href="../index.html#contacto">Contacto</a>
+            </nav>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== ARTICLE HERO ========== -->
+    <section class="article-hero">
+        <div class="article-hero-content">
+            <div class="article-category">Arte Contemporáneo & Exposición</div>
+            <h1>De Ida y Vuelta: El Mapa Emocional de Dyron Lafuente en Espacio Mondo</h1>
+            <div class="article-meta">Publicado el 20 de Marzo, 2024 • 10 minutos de lectura</div>
+        </div>
+    </section>
+
+    <!-- ========== ARTICLE CONTENT ========== -->
+    <div class="article-container">
+        <article class="article-content">
+            <p>Desde el 20 de marzo hasta el 30 de abril, las paredes de Espacio Mondo albergan una narrativa que trasciende lo puramente estético. Se trata de "De Ida y Vuelta", la primera exposición individual en España del ceramista cubano Dyron Lafuente.</p>
+
+            <p>Esta muestra es un proyecto profundamente autobiográfico que explora las cicatrices y los triunfos de la experiencia migratoria. A través de la cerámica, Lafuente construye un puente emocional entre continentes, transformando la arcilla en testimonio de la identidad en tránsito.</p>
+
+            <h2>Identidad en tránsito: Más allá de las fronteras</h2>
+
+            <p>En un panorama global donde el debate sobre la movilidad forzada y las fronteras suele ser frío y estadístico, Lafuente nos propone una aproximación desde lo personal y lo cotidiano. El trasfondo de la exposición reside en la necesidad vital del artista de construir una identidad en tránsito.</p>
+
+            <div class="article-highlight">
+                <p>"La identidad no es un destino fijo, sino un proceso continuo de transformación a través de los espacios que habitamos"</p>
+            </div>
+
+            <p>La cerámica, como material, adquiere una dimensión simbólica profunda. Cada pieza es un diálogo entre la tradición y la experimentación, entre lo que se abandona y lo que se construye. Las texturas, los colores, las formas, todo habla de un camino recorrido, de fronteras cruzadas y de la resiliencia de quien elige seguir adelante.</p>
+
+            <h2>Las ciudades como espacios de transformación</h2>
+
+            <p>La biografía de Dyron Lafuente (La Habana, 1991) es un atlas de vivencias que se despliega en sus obras. La exposición toma como referencia las ciudades que han moldeado su camino: La Habana, Madrid, Miami y Sevilla.</p>
+
+            <p>Para el artista, estas urbes no son meros puntos en un mapa, sino espacios de transformación personal donde se viven procesos de adaptación, pérdida y reconstrucción. Es a través de estos lugares que la muestra traza un mapa emocional, permitiendo que su memoria personal se convierta en un relato compartido con el espectador.</p>
+
+            <p>En Espacio Mondo, "De Ida y Vuelta" no es solo una exposición; es una invitación a reconocer que la identidad moderna es múltiple, resiliente y profundamente humana. Cada obra cuenta una parte de esta historia universal de transformación.</p>
+        </article>
+
+        <div class="back-to-blog">
+            <a href="../index.html#blog">← Volver al Blog</a>
+        </div>
+    </div>
+
+    <!-- ========== RELATED ARTICLES ========== -->
+    <section class="related-section">
+        <div class="related-container">
+            <h2 class="related-title">Artículos Relacionados</h2>
+            
+            <div class="related-grid">
+                <div class="related-card">
+                    <div class="related-category">Interiorismo & Arquitectura</div>
+                    <h3>Cómo el arte transforma una reforma: El alma de las paredes</h3>
+                    <p>En el mundo del interiorismo, existe una línea invisible que separa un espacio simple de uno con alma.</p>
+                    <a href="arte-transforma-reforma.html" class="related-link">Leer artículo →</a>
+                </div>
+
+                <div class="related-card">
+                    <div class="related-category">Arquitectura & Diseño</div>
+                    <h3>El legado de los 60: Cuando la arquitectura aprendió a ser libre</h3>
+                    <p>En el estudio de Espacio Mondo a menudo miramos hacia atrás para proyectar el futuro. Si hay una década que transformó definitivamente...</p>
+                    <a href="el-legado-de-los-60.html" class="related-link">Leer artículo →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>© 2024 Espacio Mondo. Todos los derechos reservados.</p>
+        
+        <div class="footer-address">
+            <p>Calle Escoberos, 26 | 41001 Sevilla</p>
+            <p><a href="mailto:hola@espaciomondo.com" style="color: inherit;">hola@espaciomondo.com</a> | <a href="tel:+34955123456" style="color: inherit;">+34 955 123 456</a></p>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Vimeo</a>
+        </div>
+
+        <p>Diseñado y desarrollado por Espacio Mondo | Estudio de Arquitectura Contemporánea</p>
+    </footer>
+
+    <script>
+        // ========== MENÚ HAMBURGUESA ==========
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.style.position = 'relative';
+            menuToggle.style.zIndex = '1001';
+        });
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ========== NAVBAR SHADOW ON SCROLL ==========
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 10px 40px rgba(0, 0, 0, 0.08)';
+            } else {
+                header.style.boxShadow = '0 0 0 rgba(0, 0, 0, 0)';
+            }
+        });
+    </script>
+
+</body>
+</html>
